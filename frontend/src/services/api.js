@@ -1,0 +1,3 @@
+const BASE=import.meta.env.VITE_API_URL||'http://localhost:4000/api';
+export const getToken=()=>localStorage.getItem('bolbahi_token');
+export async function api(path,options={}){const headers={'Content-Type':'application/json',...(getToken()?{Authorization:`Bearer ${getToken()}`}:{ }),...options.headers};let response;try{response=await fetch(`${BASE}${path}`,{...options,headers});}catch{return Promise.reject(new Error('Could not reach BolBahi. Check your connection and try again.'));}const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Request failed. Please try again.');return data;}
